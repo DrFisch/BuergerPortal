@@ -18,7 +18,7 @@ RUN dotnet publish BuergerPortal.Web/BuergerPortal.Web.csproj -c Release -o /app
     --no-restore /p:UseAppHost=false /p:SourceRevisionId=$SOURCE_REVISION
 
 # ---------- Laufzeit ----------
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 COPY --from=build /app/publish .
 # Verzeichnis für die Data-Protection-Schlüssel (Volume); gehört dem Laufzeit-Benutzer, damit das Volume beschreibbar ist.
