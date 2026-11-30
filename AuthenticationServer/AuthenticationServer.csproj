@@ -18,10 +18,10 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0" />
-    <PackageReference Include="OpenIddict.AspNetCore" Version="7.7.2" />
-    <PackageReference Include="OpenIddict.EntityFrameworkCore" Version="7.7.2" />
-    <PackageReference Include="OpenIddict.Server" Version="7.7.2" />
-    <PackageReference Include="OpenIddict.Validation.AspNetCore" Version="7.7.2" />
+    <PackageReference Include="OpenIddict.AspNetCore" Version="7.10.0" />
+    <PackageReference Include="OpenIddict.EntityFrameworkCore" Version="7.10.0" />
+    <PackageReference Include="OpenIddict.Server" Version="7.10.0" />
+    <PackageReference Include="OpenIddict.Validation.AspNetCore" Version="7.10.0" />
   </ItemGroup>
 
   <ItemGroup>
