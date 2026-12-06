@@ -8,7 +8,7 @@
     var postfachUrl = Config["Postkorb:PostfachUrl"];
 }
 
-@* Kein zweiter .container: _Layout setzt schon einen (doppelter Rand auf dem Handy, Plan A5) *@
+@* Kein zweiter .container: _Layout setzt schon einen (doppelter Rand auf dem Handy) *@
 <div class="pb-2">
 
     @* Hinweis „als App installieren“ als schmale Leiste: Text, Knopf, Schließen = „Später“ (wwwroot/pwa-install.js) *@
@@ -67,7 +67,7 @@
                     @T["AppTitle"]
                 </h1>
 
-                @* Auf dem Handy nur Titel und nächster Termin – die Schnellzugriffe sollen ohne Scrollen sichtbar sein (Plan A5) *@
+                @* Auf dem Handy nur Titel und nächster Termin – die Schnellzugriffe sollen ohne Scrollen sichtbar sein *@
                 <p class="lead mb-4 text-muted d-none d-md-block">
                     @T["AppLead"]
                 </p>
@@ -144,8 +144,8 @@
         </div>
     </section>
 
-    @* Handy: Schnellzugriffe als Raster direkt unter dem Kopfbereich (Plan A5). „Mangel melden“ steht vorn, weil es seit
-       E-022 keinen eigenen Tab mehr hat. Am Computer übernehmen die Karten weiter unten. *@
+    @* Handy: Schnellzugriffe als Raster direkt unter dem Kopfbereich. „Mangel melden“ steht vorn, weil es in der
+       Tab-Leiste keinen eigenen Tab hat. Am Computer übernehmen die Karten weiter unten. *@
     <section class="d-md-none mb-4" aria-labelledby="schnellzugriffeHandy">
         <h2 class="h6 text-uppercase text-body-secondary mb-2" id="schnellzugriffeHandy">@T["Section_Shortcuts"]</h2>
         <div class="row row-cols-3 g-2">
@@ -268,7 +268,7 @@
 
     <!-- FEATURE-KARTEN / SCHNELLZUGRIFFE -->
     <section>
-        @* Überschrift und Untertitel auf dem Handy untereinander (stießen vorher zusammen, Befund B5); auf dem Handy
+        @* Überschrift und Untertitel auf dem Handy untereinander (stießen vorher zusammen); auf dem Handy
            heißt der Bereich „Mehr für Sie“, weil die Schnellzugriffe schon oben stehen *@
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-1 mb-3">
             <h2 class="h5 mb-0">
