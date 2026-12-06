@@ -25,7 +25,7 @@ builder.Services
     .AddViewLocalization()
     .AddDataAnnotationsLocalization();
 // Antiforgery-Cookie mit Präfix __Host- (nur Secure, Path=/, ohne Domain): Eine andere Subdomain kann kein eigenes
-// Token unterschieben (X5).
+// Token unterschieben.
 builder.Services.AddAntiforgery(o =>
 {
     o.Cookie.Name = "__Host-bp-antiforgery";
@@ -60,7 +60,7 @@ if (!string.IsNullOrWhiteSpace(dataProtectionKeysPath))
     var dataProtection = builder.Services.AddDataProtection()
         .SetApplicationName("BuergerPortal.Web")
         .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionKeysPath));
-    // Schlüssel verschlüsselt ablegen, wenn ein Zertifikat konfiguriert ist (Betrieb, X4); lokal unverändert.
+    // Schlüssel verschlüsselt ablegen, wenn ein Zertifikat konfiguriert ist (Betrieb); lokal unverändert.
     // UnprotectKeysWithAnyCertificate: Das Zertifikat kommt aus einer Datei, nicht aus dem Zertifikatspeicher.
     var dpCertificatePath = builder.Configuration["DataProtection:CertificatePath"];
     if (!string.IsNullOrWhiteSpace(dpCertificatePath))

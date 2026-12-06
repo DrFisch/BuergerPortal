@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 namespace BuergerPortal.Web.Services
 {
     /// <summary>
-    /// Lernpfad „Schritt für Schritt“ (Wunsch Lukas 2026-10-17): Wählt man im Hinweis vor der BundID-Simulation
+    /// Lernpfad „Schritt für Schritt“: Wählt man im Hinweis vor der BundID-Simulation
     /// „Schritt für Schritt ansehen“, hält die Anmeldung an jeder Station an und zeigt, was technisch passiert –
     /// Schritt 1 (OIDC-Anfrage) und 5 (Tokens, Sitzung) im Portal, 2 (AuthnRequest) und 4 (geprüfte Response) im
     /// Auth-Server, Schritt 3 ist die Identifizierung bei der BundID selbst. Die Nachrichten sind die echten dieser

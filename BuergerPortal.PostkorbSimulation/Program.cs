@@ -32,7 +32,7 @@ if (!string.IsNullOrWhiteSpace(dataProtectionKeysPath))
     var dataProtection = builder.Services.AddDataProtection()
         .SetApplicationName("BuergerPortal.PostkorbSimulation")
         .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionKeysPath));
-    // Schlüssel verschlüsselt ablegen, wenn ein Zertifikat konfiguriert ist (Betrieb, X4); lokal unverändert.
+    // Schlüssel verschlüsselt ablegen, wenn ein Zertifikat konfiguriert ist (Betrieb); lokal unverändert.
     // UnprotectKeysWithAnyCertificate: Das Zertifikat kommt aus einer Datei, nicht aus dem Zertifikatspeicher.
     var dpCertificatePath = builder.Configuration["DataProtection:CertificatePath"];
     if (!string.IsNullOrWhiteSpace(dpCertificatePath))

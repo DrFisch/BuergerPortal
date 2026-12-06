@@ -113,7 +113,7 @@ public static class PortalSession
 
     /// <summary>
     /// Name des Sitzungscookies (bei Größe in Teile C1, C2 … aufgeteilt). Präfix <c>__Host-</c>: Der Browser nimmt das
-    /// Cookie nur mit Secure, Path=/ und ohne Domain an – keine andere Subdomain kann es setzen oder überschreiben (X5).
+    /// Cookie nur mit Secure, Path=/ und ohne Domain an – keine andere Subdomain kann es setzen oder überschreiben.
     /// </summary>
     public const string CookieName = "__Host-bp-sitzung";
 
