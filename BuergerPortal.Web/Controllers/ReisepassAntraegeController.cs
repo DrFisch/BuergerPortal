@@ -18,7 +18,7 @@ namespace BuergerPortal.Web.Controllers
         private readonly IHttpClientFactory _cf;
         private readonly HttpCurrentUserService _currentUser;
 
-        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/ReisepassAntraegeController.en.resx (Plan A9)
+        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/ReisepassAntraegeController.en.resx
         private readonly IStringLocalizer<ReisepassAntraegeController> _t;
 
         public ReisepassAntraegeController(IHttpClientFactory cf, HttpCurrentUserService currentUser,
@@ -177,7 +177,7 @@ namespace BuergerPortal.Web.Controllers
         public async Task<IActionResult> ReisepassPruefen(Guid id, bool stepup, CancellationToken ct)
         {
             if (id == Guid.Empty) return BadRequest();
-            // Rückkehr vom Step-up: TempData ginge mit der neuen Portal-Sitzung verloren (E-012) – daher der Parameter
+            // Rückkehr vom Step-up: TempData ginge mit der neuen Portal-Sitzung verloren – daher der Parameter
             ViewData["StepUpErfolgreich"] = stepup && CurrentTrustLevel() >= SubstantialLevel;
 
             var res = await _cf.CreateClient("BuergerPortalApi").GetAsync($"api/antraege/reisepass/{id}", ct);

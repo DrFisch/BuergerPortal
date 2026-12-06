@@ -105,7 +105,7 @@ namespace BuergerPortal.Web.Controllers
         public async Task<IActionResult> MeldebescheinigungPruefen(Guid id, bool stepup, CancellationToken ct)
         {
             if (id == Guid.Empty) return BadRequest();
-            // Rückkehr vom Step-up: TempData ginge mit der neuen Portal-Sitzung verloren (E-012) – daher der Parameter
+            // Rückkehr vom Step-up: TempData ginge mit der neuen Portal-Sitzung verloren – daher der Parameter
             ViewData["StepUpErfolgreich"] = stepup && Niveau() >= TrustLevel.High;
 
             var (d, fehler) = await LadenAsync(id, ct);
