@@ -23,8 +23,6 @@ compose*.yml
 **/appsettings.Development.json
 **/appsettings.Lokal.json
 **/appsettings.Production.json
-gcloudinstances.txt
-efcommands.txt
 **/keys/
 **/*.pfx
 **/*.p12
