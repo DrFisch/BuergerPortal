@@ -63,7 +63,7 @@
             @* Version aus Directory.Build.props mit Commit des Builds, z. B. „Version 1.1 (f44a706)“ *@
             <span>© @DateTime.UtcNow.Year @T["FooterBrand"] · Version @BuergerPortal.Web.Services.AppVersion.Display</span>
             <div class="d-flex align-items-center gap-3">
-                @* d-inline-block py-1: Touch-Ziel mindestens 24 px hoch (WCAG 2.2, 2.5.8; Plan A8) *@
+                @* d-inline-block py-1: Touch-Ziel mindestens 24 px hoch (WCAG 2.2, 2.5.8) *@
                 <a class="link-secondary link-underline-opacity-0 d-inline-block py-1" asp-controller="Home" asp-action="Impressum">@T["Imprint"]</a>
                 <a class="link-secondary link-underline-opacity-0 d-inline-block py-1" asp-controller="Home" asp-action="Datenschutz">@T["Privacy"]</a>
             </div>

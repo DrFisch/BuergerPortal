@@ -18,7 +18,7 @@
 @if (bundIdUser == null)
 {
     @* Ohne Anmeldung gibt es nur die Einstiegsseite – deshalb keine Links zu Leistungen, nur Anmelden und Theme.
-       Auf dem Handy eine Zeile (Plan A4): kurzer Anmelde-Text; Farbschema folgt dort dem Gerät (Knopf ab 576 px). *@
+       Auf dem Handy eine Zeile: kurzer Anmelde-Text; Farbschema folgt dort dem Gerät (Knopf ab 576 px). *@
     <header class="navbar bg-body-tertiary sticky-top border-bottom shadow-sm">
         <div class="container flex-nowrap">
             <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">@T["BrandTitle"]</a>
@@ -48,8 +48,8 @@ else
             @T["BrandTitle"]
         </a>
 
-        @* Handy: eine Zeile – Marke, Sprachwahl (immer sichtbar, Wunsch Lukas 2026-10-10) und erreichtes Niveau. Name,
-           Menü und Abmelden liegen im Tab „Konto“ der Tab-Leiste (_TabLeiste.cshtml, Plan A4/A10, E-022). *@
+        @* Handy: eine Zeile – Marke, Sprachwahl (immer sichtbar) und erreichtes Niveau. Name,
+           Menü und Abmelden liegen im Tab „Konto“ der Tab-Leiste (_TabLeiste.cshtml). *@
         <div class="d-flex align-items-center gap-2 ms-auto d-lg-none">
             <partial name="_Sprachwahl" />
             @if (bundIdUser.TrustLevel > 0)
