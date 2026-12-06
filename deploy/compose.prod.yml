@@ -1,4 +1,4 @@
-# Betrieb des BürgerPortals mit BundID-Simulator und Postkorb-Simulation auf einer VM (alles in Containern, E-004).
+# Betrieb des BürgerPortals mit BundID-Simulator und Postkorb-Simulation auf einer VM (alles in Containern).
 #
 #   docker compose -f compose.prod.yml --env-file .env up -d
 #
@@ -95,7 +95,7 @@ services:
       # Anmeldesitzung wie bei der echten BundID: Das Postfach meldet sich ohne erneute Personenauswahl an.
       APP_SSO_ENABLED: "true"
       SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"
-      # Kopfzeile des Simulators „Umgebung: …“ (Standard localDEV); Version kommt aus dem Build (Plan A2)
+      # Kopfzeile des Simulators „Umgebung: …“ (Standard localDEV); Version kommt aus dem Build
       APP_ENV: Simulation (Studienprojekt)
       # Hinter Caddy: X-Forwarded-Proto auswerten, damit Weiterleitungen (z. B. im Postfach) https:// enthalten
       SERVER_FORWARDHEADERSSTRATEGY: native
@@ -136,7 +136,7 @@ services:
       # SAML-Inspektor (auth.<domain>/bundid/inspektor): standardmäßig an, BPSIM_INSPEKTOR=false schaltet ab (404)
       BundId__Inspektor__Enabled: ${BPSIM_INSPEKTOR:-true}
       BundId__Inspektor__PortalUrl: https://${BPSIM_DOMAIN}
-      # Data-Protection-Schlüssel (Tabelle DataProtectionKeys) verschlüsselt ablegen (X4)
+      # Data-Protection-Schlüssel (Tabelle DataProtectionKeys) verschlüsselt ablegen
       DataProtection__CertificatePath: /dpcert/dataprotection.pfx
       DataProtection__CertificatePassword: ${DATAPROTECTION_CERT_PASSWORD:?DATAPROTECTION_CERT_PASSWORD fehlt}
     volumes:

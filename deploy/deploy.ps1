@@ -69,7 +69,7 @@ if (-not $envValues["BPSIM_VAPID_PUBLIC_KEY"] -or -not $envValues["BPSIM_VAPID_P
     $envValues["BPSIM_VAPID_PRIVATE_KEY"] = $vapid[1]
     Write-Host "VAPID-Schlüsselpaar für Benachrichtigungen erzeugt (steht in der .env)."
 }
-# Passwort des Data-Protection-Zertifikats (X4): einmalig erzeugen und danach behalten
+# Passwort des Data-Protection-Zertifikats: einmalig erzeugen und danach behalten
 if (-not $envValues["DATAPROTECTION_CERT_PASSWORD"]) { $envValues["DATAPROTECTION_CERT_PASSWORD"] = New-Secret 24 }
 Write-LfFile $cfg.ENV_FILE ($envValues.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" })
 
@@ -88,7 +88,7 @@ foreach ($c in @(@("signing", "DigitalSignature"), @("encryption", "KeyEncipherm
         Write-Host "Zertifikat erzeugt: $pfx"
     }
 }
-# Zertifikat, mit dem Portal, Auth-Server und Postfach-Dienst ihre Data-Protection-Schlüssel verschlüsseln (X4) –
+# Zertifikat, mit dem Portal, Auth-Server und Postfach-Dienst ihre Data-Protection-Schlüssel verschlüsseln –
 # einmalig, 5 Jahre. Vorhandene Schlüssel bleiben lesbar; neue Schlüssel (alle 90 Tage) entstehen verschlüsselt.
 $dpDir = Join-Path $cfg.SECRETS_DIR "dataprotection"
 $dpPfx = Join-Path $dpDir "dataprotection.pfx"
