@@ -22,7 +22,7 @@ namespace BuergerPortal.Web.Extensions
             return attr?.GetName() ?? value.ToString();
         }
 
-        // Übersetzter Anzeigename (Plan A9): Schlüssel ist der deutsche Display-Name, Englisch in
+        // Übersetzter Anzeigename: Schlüssel ist der deutsche Display-Name, Englisch in
         // Resources/Features/Termine/ViewModels/<Enum>.en.resx – dieselben Dateien nutzt Html.GetEnumSelectList.
         public static string ToDisplayName(this Enum value, IStringLocalizerFactory localizerFactory)
             => localizerFactory.Create(value.GetType())[value.ToDisplayName()].Value;

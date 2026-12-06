@@ -19,7 +19,7 @@ namespace BuergerPortal.Web.Controllers
         private static readonly TimeZoneInfo BerlinTz =
         TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
 
-        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/TermineController.en.resx (Plan A9)
+        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/TermineController.en.resx
         private readonly IStringLocalizer<TermineController> _t;
         private readonly IStringLocalizerFactory _lf;
 

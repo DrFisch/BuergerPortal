@@ -13,7 +13,7 @@ namespace BuergerPortal.Web.Controllers
     public class SettingsController : Controller
     {
         private readonly IHttpClientFactory _httpClientFactory;
-        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/SettingsController.en.resx (Plan A9)
+        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/SettingsController.en.resx
         private readonly IStringLocalizer<SettingsController> _t;
 
         public SettingsController(IHttpClientFactory httpClientFactory, IStringLocalizer<SettingsController> t)

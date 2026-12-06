@@ -10,7 +10,7 @@ namespace BuergerPortal.Web.Controllers
     public class MaengelController : Controller
     {
         private readonly IHttpClientFactory _cf;
-        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/MaengelController.en.resx (Plan A9)
+        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/MaengelController.en.resx
         private readonly IStringLocalizer<MaengelController> _t;
 
         public MaengelController(IHttpClientFactory cf, IStringLocalizer<MaengelController> t)

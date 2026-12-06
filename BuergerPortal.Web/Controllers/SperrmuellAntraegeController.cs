@@ -16,7 +16,7 @@ namespace BuergerPortal.Web.Controllers
         private readonly IHttpClientFactory _cf;
         private readonly HttpCurrentUserService _currentUser;
 
-        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/SperrmuellAntraegeController.en.resx (Plan A9)
+        // Meldungen: deutscher Text ist Schlüssel und Rückfall, Englisch in Resources/Controllers/SperrmuellAntraegeController.en.resx
         private readonly IStringLocalizer<SperrmuellAntraegeController> _t;
 
         public SperrmuellAntraegeController(IHttpClientFactory cf, HttpCurrentUserService currentUser,
