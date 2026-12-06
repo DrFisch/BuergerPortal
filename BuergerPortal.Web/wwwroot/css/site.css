@@ -151,7 +151,7 @@ button.bp-tab {
     transform: scale(.97);
 }
 
-/* Touch-Ziele mindestens 24 x 24 px (WCAG 2.2, Erfolgskriterium 2.5.8; Plan A8): Schalter 44 x 24 px statt 32 x 16 px */
+/* Touch-Ziele mindestens 24 x 24 px (WCAG 2.2, Erfolgskriterium 2.5.8): Schalter 44 x 24 px statt 32 x 16 px */
 .form-switch .form-check-input {
     width: 2.75em;
     height: 1.5em;

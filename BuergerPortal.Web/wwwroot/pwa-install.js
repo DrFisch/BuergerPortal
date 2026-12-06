@@ -87,8 +87,8 @@ function hinweisZurueckgestellt() {
 
 /**
  * Lässt sich das Portal in diesem Browser überhaupt als App installieren? Firefox am Computer kann es nicht (dort gäbe es
- * nur den Hinweis, Edge oder Chrome zu nehmen) – deshalb wird „App installieren“ dort gar nicht erst angeboten (Wunsch
- * Lukas 2026-10-23). Handy (auch Firefox für Android), Edge/Chrome und Safari am Computer: ja.
+ * nur den Hinweis, Edge oder Chrome zu nehmen) – deshalb wird „App installieren“ dort gar nicht erst angeboten.
+ * Handy (auch Firefox für Android), Edge/Chrome und Safari am Computer: ja.
  */
 function installierbar() {
     return plattform() !== 'firefox';
