@@ -16,7 +16,7 @@ using System.Text.Encodings.Web;
 namespace BuergerPortal.Tests.Web
 {
     /// <summary>
-    /// X5: Sitzungs- und Antiforgery-Cookie des Portals tragen das Präfix <c>__Host-</c> und erfüllen dessen Regeln
+    /// Sitzungs- und Antiforgery-Cookie des Portals tragen das Präfix <c>__Host-</c> und erfüllen dessen Regeln
     /// (Secure, Path=/, kein Domain-Attribut) – sonst würde der Browser sie verwerfen.
     /// </summary>
     public class HostCookieTests

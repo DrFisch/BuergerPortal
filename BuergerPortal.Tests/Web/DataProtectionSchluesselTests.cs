@@ -10,7 +10,7 @@ using System.Security.Cryptography.X509Certificates;
 namespace BuergerPortal.Tests.Web
 {
     /// <summary>
-    /// X4: Mit Zertifikat liegen die Data-Protection-Schlüssel des Portals verschlüsselt im Schlüsselordner; ein neuer Start
+    /// Mit Zertifikat liegen die Data-Protection-Schlüssel des Portals verschlüsselt im Schlüsselordner; ein neuer Start
     /// (andere Instanz, gleicher Ordner) entschlüsselt mit demselben Zertifikat.
     /// </summary>
     public class DataProtectionSchluesselTests
