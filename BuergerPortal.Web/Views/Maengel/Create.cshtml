@@ -80,7 +80,7 @@
                             <img id="fotoVorschau" alt="@T["Photo_PreviewAlt"]" class="rounded-3 border" style="max-width: 240px; max-height: 240px;" />
                             <button type="button" id="fotoEntfernen" class="btn btn-link btn-sm text-danger">@T["Photo_Remove"]</button>
                         </div>
-                        @* Meldungen von wwwroot/js/mangel-foto.js – übersetzt über data-t-* (Plan A9) *@
+                        @* Meldungen von wwwroot/js/mangel-foto.js – übersetzt über data-t-* *@
                         <div id="fotoStatus" class="form-text x-small mt-1 text-muted" role="status"
                              data-t-auswahl="@T["Photo_Status_Choose"]" data-t-verkleinern="@T["Photo_Status_Resizing"]"
                              data-t-angehaengt="@T["Photo_Status_Attached"].Value" data-t-fehler="@T["Photo_Status_Error"]"></div>
@@ -240,7 +240,7 @@
 
     <script>
         (function () {
-            // Texte des Skripts aus den Ressourcen (Deutsch/Englisch, Plan A9)
+            // Texte des Skripts aus den Ressourcen (Deutsch/Englisch)
             const TX = @Json.Serialize(new Dictionary<string, string>
             {
                 ["none"] = T["Location_None"].Value, ["captured"] = T["Js_Captured"].Value, ["dragged"] = T["Js_Dragged"].Value,

@@ -19,7 +19,7 @@
         if (l.Typ == Leistungen.Reisepass && Model.Geburtsdatum is { } geburt)
         {
             var betrag = Leistungen.ReisepassGebuehr(geburt, DateOnly.FromDateTime(DateTime.Today), express: false);
-            // .Value mit Argumenten liefert den unformatierten Text (P-024) – deshalb string.Format
+            // .Value mit Argumenten liefert den unformatierten Text – deshalb string.Format
             return string.Format(L["Fee_ForYou"].Value, Leistungen.Euro(betrag, CultureInfo.CurrentUICulture));
         }
         return LK[$"{l.Schluessel}_GebuehrKurz"].Value;

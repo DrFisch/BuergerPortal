@@ -203,7 +203,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         const allPois = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Orte));
-        // Texte im Dialog in der gewählten Sprache (Plan A9)
+        // Texte im Dialog in der gewählten Sprache
         const TX = @Json.Serialize(new Dictionary<string, string> { ["address"] = L["Address"].Value, ["cityFallback"] = L["City_Fallback"].Value });
         let detailMap = null;
         let globalMap = null;

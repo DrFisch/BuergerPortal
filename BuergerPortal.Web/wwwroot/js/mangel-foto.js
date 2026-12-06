@@ -37,7 +37,7 @@
         return new File([blob], 'foto.jpg', { type: 'image/jpeg' });
     }
 
-    // Meldungen übersetzt aus data-t-* am Statusfeld (Views/Maengel/Create.cshtml, Plan A9); sonst Deutsch
+    // Meldungen übersetzt aus data-t-* am Statusfeld (Views/Maengel/Create.cshtml); sonst Deutsch
     function text(name, standard) {
         return status.dataset['t' + name.charAt(0).toUpperCase() + name.slice(1)] || standard;
     }
