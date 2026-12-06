@@ -38,12 +38,12 @@
             max-height: 36rem;
             overflow: auto;
         }
-        /* Schalter „Zeilen umbrechen“ aus: lange Zeilen bleiben ganz, waagrecht scrollen (Plan A6) */
+        /* Schalter „Zeilen umbrechen“ aus: lange Zeilen bleiben ganz, waagrecht scrollen */
         .inspektor-xml-rahmen:has(#inspektor-umbruch:not(:checked)) .inspektor-xml {
             white-space: pre;
             word-break: normal;
         }
-        /* SAML-Inspektor auf dem Handy: jede Zeile als Karte, Werte mit Beschriftung aus data-label (Plan A6) */
+        /* SAML-Inspektor auf dem Handy: jede Zeile als Karte, Werte mit Beschriftung aus data-label */
         @@media (max-width: 767.98px) {
             .inspektor-tabelle thead {
                 position: absolute;

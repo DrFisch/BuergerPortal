@@ -12,7 +12,7 @@ namespace AuthenticationServer.BundId
         string Level, bool ForceAuthn);
 
     /// <summary>
-    /// Lernpfad „Schritt für Schritt“ (Wunsch Lukas 2026-10-17): Kommt die OIDC-Anfrage des Portals mit
+    /// Lernpfad „Schritt für Schritt“: Kommt die OIDC-Anfrage des Portals mit
     /// bpsim_lernpfad=1, zeigt der Auth-Server Schritt 2 (den AuthnRequest vor dem Absenden) und Schritt 4 (die geprüfte
     /// Response) als Erklärseite. Der Merker steckt in der Rücksprungadresse (/connect/authorize?…), die der Auth-Server
     /// ohnehin geschützt im Anmeldezustand hält – es braucht keinen eigenen Zustand.

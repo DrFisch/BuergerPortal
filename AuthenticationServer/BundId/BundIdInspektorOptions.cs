@@ -8,7 +8,7 @@ namespace AuthenticationServer.BundId
     {
         public const string SectionName = "BundId:Inspektor";
 
-        // Standardmäßig an (Wunsch Lukas 2026-10-10). false: /bundid/inspektor antwortet 404, nichts wird aufbewahrt.
+        // Standardmäßig an. false: /bundid/inspektor antwortet 404, nichts wird aufbewahrt.
         public bool Enabled { get; set; } = true;
 
         // So lange nach der Anmeldung bleibt die Assertion sichtbar (nur im Arbeitsspeicher).

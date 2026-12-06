@@ -130,7 +130,7 @@ builder.Services.ConfigureApplicationCookie(o =>
 {
     o.ExpireTimeSpan = TimeSpan.FromHours(24);
     o.SlidingExpiration = false;
-    // Präfix __Host- (nur Secure, Path=/, ohne Domain): keine andere Subdomain kann das Cookie setzen (X5)
+    // Präfix __Host- (nur Secure, Path=/, ohne Domain): keine andere Subdomain kann das Cookie setzen
     o.Cookie.Name = "__Host-bp-auth";
     o.Cookie.SameSite = SameSiteMode.None;
     o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
@@ -168,7 +168,7 @@ builder.Services.AddAntiforgery(o =>
 
 var dataProtection = builder.Services.AddDataProtection()
     .PersistKeysToDbContext<ApplicationDbContext>();
-// Schlüssel verschlüsselt ablegen, wenn ein Zertifikat konfiguriert ist (Betrieb, X4); lokal unverändert.
+// Schlüssel verschlüsselt ablegen, wenn ein Zertifikat konfiguriert ist (Betrieb); lokal unverändert.
 // UnprotectKeysWithAnyCertificate: Das Zertifikat kommt aus einer Datei, nicht aus dem Zertifikatspeicher.
 var dpCertificatePath = builder.Configuration["DataProtection:CertificatePath"];
 if (!string.IsNullOrWhiteSpace(dpCertificatePath))

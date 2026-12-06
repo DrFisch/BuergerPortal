@@ -49,7 +49,7 @@
             „ITfoxtec“ ist die SAML-Bibliothek, „eigener Code“ ergänzt, was sie nicht selbst prüft.
         </p>
         @* Waagrecht scrollbare Tabellen: per Tastatur erreichbar und benannt (WCAG 2.1.1). Auf dem Handy macht CSS aus jeder
-           Zeile eine Karte (data-label beschriftet die Werte, Plan A6); die Rollen halten die Tabelle für Screenreader. *@
+           Zeile eine Karte (data-label beschriftet die Werte); die Rollen halten die Tabelle für Screenreader. *@
         <div class="table-responsive" tabindex="0" role="region" aria-labelledby="inspektor-pruefungen">
             <table class="table table-sm align-top inspektor-tabelle" role="table">
                 <thead role="rowgroup">
@@ -100,7 +100,7 @@
             Dekodiert aus dem Formularfeld <code>SAMLResponse</code> (Base64, HTTP-POST-Binding). Gekürzt sind Signaturwert und
             Zertifikat – die Anzeige ist damit keine einlösbare Assertion – und die bPK2; sonst unverändert.
         </p>
-        @* Schalter „Zeilen umbrechen“ ohne Skript (CSP): CSS wertet den Haken per :has() aus, Plan A6 *@
+        @* Schalter „Zeilen umbrechen“ ohne Skript (CSP): CSS wertet den Haken per :has() aus *@
         <details open class="inspektor-xml-rahmen">
             <summary class="small mb-2">XML ein-/ausklappen</summary>
             <div class="form-check form-switch small mb-2">
