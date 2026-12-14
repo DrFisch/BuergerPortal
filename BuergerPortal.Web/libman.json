@@ -24,7 +24,7 @@
     },
     {
       "provider": "unpkg",
-      "library": "@daypilot/daypilot-lite-javascript@4.8.0",
+      "library": "@daypilot/daypilot-lite-javascript@6.4.0",
       "destination": "wwwroot/lib/daypilot"
     }
   ]

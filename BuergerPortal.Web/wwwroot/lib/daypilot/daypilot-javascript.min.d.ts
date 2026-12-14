@@ -1,13 +1,13 @@
 /*
 DayPilot Lite
-Copyright (c) 2005 - 2025 Annpoint s.r.o.
+Copyright (c) 2005 - 2026 Annpoint s.r.o.
 https://www.daypilot.org/
 Licensed under Apache Software License 2.0
-Version: 2025.4.750-lite
+Version: 2026.4.905-lite
 */
 type GlobalDate = Date;
 
-export module DayPilot {
+declare namespace DayPilot {
 
     export class SchedulerPropsAndEvents {
         backendUrl?: string;
@@ -22,6 +22,8 @@ export module DayPilot {
         cellWidth?: number;
         cellsMarkBusiness?: boolean;
         contextMenu?: DayPilot.Menu;
+        cornerHtml?: string;
+        cornerText?: string;
         days?: number;
         durationBarHeight?: number;
         durationBarVisible?: boolean;
@@ -61,7 +63,7 @@ export module DayPilot {
         rowsLoadMethod?: "GET" | "POST";
         scale?: "CellDuration" | "Minute" | "Hour" | "Day" | "Week";
         scrollDelayCells?: number;
-        scrollDelayEvents?: number;
+        scrollDelayEvents?: "Auto" | number;
         scrollDelayFloats?: number;
         scrollDelayRows?: number;
         showToolTip?: boolean;
@@ -72,19 +74,37 @@ export module DayPilot {
         timeFormat?: "Auto" | "Clock12Hours" | "Clock24Hours";
         timeHeaderClickHandling?: "Enabled" | "Disabled";
         timeHeaderTextWrappingEnabled?: boolean;
+        treeEnabled?: boolean;
+        treeIndent?: number;
+        treePreventParentUsage?: boolean;
         timeHeaders?: TimeHeaderData[];
         timeRangeClickHandling?: "Enabled" | "Disabled";
         timeRangeSelectedHandling?: "Enabled" | "Disabled";
         useEventBoxes?: "Always" | "Never";
         visible?: boolean;
         weekStarts?: "Auto" | number;
-        width?: string;
+        /** CSS width or a pixel value. */
+        width?: string | number;
         xssProtection?: "Enabled" | "Disabled";
+        zoomLevels?: ZoomLevel[];
+        zoomPosition?: "left" | "right" | "middle";
 
+        onAfterEventRender?: EventHandler<SchedulerAfterEventRenderArgs>;
         onAfterUpdate?: EventHandler<SchedulerAfterUpdateArgs>;
+        onBeforeCellDomAdd?: EventHandler<SchedulerBeforeCellDomAddArgs>;
+        onBeforeCellDomRemove?: EventHandler<SchedulerBeforeCellDomRemoveArgs>;
         onBeforeCellRender?: EventHandler<SchedulerBeforeCellRenderArgs>;
+        onBeforeCornerDomAdd?: EventHandler<SchedulerBeforeCornerDomAddArgs>;
+        onBeforeCornerDomRemove?: EventHandler<SchedulerBeforeCornerDomRemoveArgs>;
+        onBeforeCornerRender?: EventHandler<SchedulerBeforeCornerRenderArgs>;
+        onBeforeEventDomAdd?: EventHandler<SchedulerBeforeEventDomAddArgs>;
+        onBeforeEventDomRemove?: EventHandler<SchedulerBeforeEventDomRemoveArgs>;
         onBeforeEventRender?: EventHandler<SchedulerBeforeEventRenderArgs>;
+        onBeforeRowHeaderDomAdd?: EventHandler<SchedulerBeforeRowHeaderDomAddArgs>;
+        onBeforeRowHeaderDomRemove?: EventHandler<SchedulerBeforeRowHeaderDomRemoveArgs>;
         onBeforeRowHeaderRender?: EventHandler<SchedulerBeforeRowHeaderRenderArgs>;
+        onBeforeTimeHeaderDomAdd?: EventHandler<SchedulerBeforeTimeHeaderDomAddArgs>;
+        onBeforeTimeHeaderDomRemove?: EventHandler<SchedulerBeforeTimeHeaderDomRemoveArgs>;
         onBeforeTimeHeaderRender?: EventHandler<SchedulerBeforeTimeHeaderRenderArgs>;
 
         onEventClick?: EventHandler<SchedulerEventClickArgs>;
@@ -99,6 +119,8 @@ export module DayPilot {
         onEventRightClicked?: EventHandler<SchedulerEventRightClickedArgs>;
         onRowClick?: EventHandler<SchedulerRowClickArgs>;
         onRowClicked?: EventHandler<SchedulerRowClickedArgs>;
+        onResourceExpand?: EventHandler<SchedulerResourceExpandArgs>;
+        onResourceCollapse?: EventHandler<SchedulerResourceCollapseArgs>;
         onTimeHeaderClick?: EventHandler<SchedulerTimeHeaderClickArgs>;
         onTimeHeaderClicked?: EventHandler<SchedulerTimeHeaderClickedArgs>;
         onTimeHeaderRightClick?: EventHandler<SchedulerTimeHeaderRightClickArgs>;
@@ -107,10 +129,13 @@ export module DayPilot {
         onTimeRangeClicked?: EventHandler<SchedulerTimeRangeClickedArgs>;
         onTimeRangeSelect?: EventHandler<SchedulerTimeRangeSelectArgs>;
         onTimeRangeSelected?: EventHandler<SchedulerTimeRangeSelectedArgs>;
+
+        onScroll?: EventHandler<SchedulerScrollArgs>;
     }
 
     export class SchedulerConfig extends SchedulerPropsAndEvents {
         events?: EventData[];
+        zoom?: number | string;
     }
 
     export class Scheduler extends SchedulerPropsAndEvents {
@@ -121,8 +146,8 @@ export module DayPilot {
             add(e: DayPilot.Event): void;
             add(data: EventData): void;
             all(): DayPilot.Event[];
-            find(id: EventId): DayPilot.Event;
-            find(filter: (e: DayPilot.Event) => boolean): DayPilot.Event;
+            find(id: EventId): DayPilot.Event | null;
+            find(filter: (e: DayPilot.Event) => boolean): DayPilot.Event | null;
             findAll(filter: (e: DayPilot.Event) => boolean): DayPilot.Event[];
             findAll(example: any): DayPilot.Event[];
             forRange(start?: DayPilot.Date | string, end?: DayPilot.Date | string): DayPilot.Event[];
@@ -140,17 +165,24 @@ export module DayPilot {
         rows: {
             add(data: ResourceData): void;
             all(): DayPilot.Row[];
-            each(f: () => DayPilot.Row): void;
-            find(filter: (row: DayPilot.Row) => boolean, startIndex?: number): DayPilot.Row;
-            find(id: ResourceId, start?: DayPilot.Date | string): DayPilot.Row;
+            expandAll(): void;
+            collapseAll(): void;
+            each(f: (row: DayPilot.Row) => void): void;
+            find(filter: (row: DayPilot.Row) => boolean, startIndex?: number): DayPilot.Row | undefined;
+            find(id: ResourceId, start?: DayPilot.Date | string): DayPilot.Row | null;
             load(url: string,
-                 success: (args: { data: any; preventDefault(): void; }) => void,
-                 error: (args: { request: XMLHttpRequest, exception: any; }) => void
+                 success?: (args: { data: any; preventDefault(): void; }) => void,
+                 error?: (args: { request: XMLHttpRequest, exception: any; }) => void
             ): void;
             remove(row: DayPilot.Row): void;
             remove(id: ResourceId): void;
             sort(spec?: string | { field: string, order?: "asc" | "desc" }): void;
             update(row: DayPilot.Row | ResourceData): void;
+        };
+        zoom: {
+            setActive(index: number, position?: "left" | "middle" | "right"): void;
+            setActive(id: string, position?: "left" | "middle" | "right"): void;
+            active: number;
         };
 
         constructor(id: string | HTMLElement, options?: SchedulerConfig);
@@ -163,7 +195,7 @@ export module DayPilot {
 
         dragInProgress(): boolean;
 
-        getCoords(): { x: number, y: number, row: DayPilot.Row, time: DayPilot.Date };
+        getCoords(): { x: number, y: number, row: DayPilot.Row, time: DayPilot.Date } | null;
 
         getDate(pixels: number, precise?: boolean, isEnd?: boolean): DayPilot.Date;
 
@@ -201,28 +233,51 @@ export module DayPilot {
 
     }
 
+    export interface SchedulerAfterEventRenderArgs {
+        readonly e: DayPilot.Event;
+        readonly div: HTMLElement;
+    }
+
     export interface SchedulerAfterUpdateArgs {
     }
 
     export interface SchedulerBeforeCellRenderArgs {
-        readonly cell: {
-            readonly start: DayPilot.Date;
-            readonly end: DayPilot.Date;
-            readonly resource: ResourceId;
-            readonly row: DayPilot.Row;
-            readonly x: number;
-            readonly y: number;
-            readonly properties: {
-                html: string;
-                business: boolean;
-                backColor: string;
-                backImage: string;
-                backRepeat: string;
-                fontColor: string;
-                cssClass: string;
-                text: string;
-            };
-        };
+        readonly control: Scheduler;
+        readonly cell: Cell;
+    }
+
+    export interface SchedulerBeforeCellDomAddArgs {
+        readonly control: Scheduler;
+        readonly cell: Cell;
+        element: any;
+    }
+
+    export interface SchedulerBeforeCellDomRemoveArgs {
+        readonly control: Scheduler;
+        readonly cell: Cell;
+        readonly element: any;
+    }
+
+
+    export interface SchedulerBeforeCornerDomAddArgs {
+        readonly control: Scheduler;
+        element: any;
+    }
+
+    export interface SchedulerBeforeCornerDomRemoveArgs {
+        readonly control: Scheduler;
+        readonly element: any;
+    }
+
+    export interface SchedulerBeforeCornerRenderArgs {
+        readonly control: Scheduler;
+        html: string;
+        text: string;
+        backColor: string;
+        fontColor: string;
+        horizontalAlignment: HorizontalAlignment;
+        verticalAlignment: VerticalAlignment;
+        areas: AreaData[];
     }
 
     export interface SchedulerBeforeEventRenderArgs {
@@ -230,9 +285,37 @@ export module DayPilot {
         readonly data: EventData;
     }
 
+    export interface SchedulerBeforeEventDomAddArgs {
+        readonly control: Scheduler;
+        readonly e: DayPilot.Event;
+        element: any;
+    }
+
+    export interface SchedulerBeforeEventDomRemoveArgs {
+        readonly control: Scheduler;
+        readonly e: DayPilot.Event;
+        readonly element: any;
+    }
+
+
     export interface SchedulerBeforeRowHeaderRenderArgs {
         readonly row: RenderRow;
     }
+
+    export interface SchedulerBeforeRowHeaderDomAddArgs {
+        readonly control: DayPilot.Scheduler;
+        readonly row: DayPilot.Row;
+        element: any;
+        target: "Cell" | "Text";
+    }
+
+    export interface SchedulerBeforeRowHeaderDomRemoveArgs {
+        readonly control: DayPilot.Scheduler;
+        readonly row: DayPilot.Row;
+        readonly element: any;
+        readonly target: "Cell" | "Text";
+    }
+
 
     export interface SchedulerBeforeTimeHeaderRenderArgs {
         readonly control: Scheduler;
@@ -249,6 +332,27 @@ export module DayPilot {
             cssClass: string;
         };
     }
+
+    export interface SchedulerBeforeTimeHeaderDomAddArgs {
+        readonly control: Scheduler;
+        readonly header: {
+            readonly start: DayPilot.Date;
+            readonly end: DayPilot.Date;
+            readonly level: number;
+        };
+        element: any;
+    }
+
+    export interface SchedulerBeforeTimeHeaderDomRemoveArgs {
+        readonly control: Scheduler;
+        readonly header: {
+            readonly start: DayPilot.Date;
+            readonly end: DayPilot.Date;
+            readonly level: number;
+        };
+        readonly element: any;
+    }
+
 
     export interface SchedulerEventClickArgs {
         readonly e: DayPilot.Event;
@@ -290,6 +394,7 @@ export module DayPilot {
         newStart: DayPilot.Date;
         newEnd: DayPilot.Date;
         newResource: ResourceId;
+        readonly alt: boolean;
         readonly ctrl: boolean;
         readonly shift: boolean;
         readonly meta: boolean;
@@ -306,6 +411,7 @@ export module DayPilot {
         readonly newStart: DayPilot.Date;
         readonly newEnd: DayPilot.Date;
         readonly newResource: ResourceId;
+        readonly alt: boolean;
         readonly ctrl: boolean;
         readonly shift: boolean;
         readonly meta: boolean;
@@ -319,6 +425,10 @@ export module DayPilot {
         newStart: DayPilot.Date;
         newEnd: DayPilot.Date;
         readonly what: "start" | "end";  // TODO check
+        readonly ctrl: boolean;
+        readonly shift: boolean;
+        readonly meta: boolean;
+        readonly alt: boolean;
 
         loaded(): void;
         preventDefault(): void;
@@ -332,6 +442,11 @@ export module DayPilot {
         readonly newStart: DayPilot.Date;
         readonly newEnd: DayPilot.Date;
         readonly what: "start" | "end";
+        readonly ctrl: boolean;
+        readonly shift: boolean;
+        readonly meta: boolean;
+        readonly alt: boolean;
+
     }
 
     export interface SchedulerEventRightClickArgs {
@@ -441,8 +556,29 @@ export module DayPilot {
         readonly control: DayPilot.Scheduler;
     }
 
+    export interface SchedulerScrollArgs {
+        readonly viewport: SchedulerViewport;
+        readonly control: DayPilot.Scheduler;
+    }
+
     // TODO check if all values are supported
     export type GroupBy = "Minute" | "Hour" | "Day" | "Week" | "Month" | "Quarter" | "Year" | "Cell" | "None";
+
+    export interface ZoomLevel {
+        properties: any;
+
+        [prop: string]: any;
+    }
+
+    export interface SchedulerResourceExpandArgs {
+        readonly resource: DayPilot.Row;
+        preventDefault(): void;
+    }
+
+    export interface SchedulerResourceCollapseArgs {
+        readonly resource: DayPilot.Row;
+        preventDefault(): void;
+    }
 
     export interface SchedulerViewport {
         start: DayPilot.Date,
@@ -451,6 +587,8 @@ export module DayPilot {
     }
 
     export interface ResourceData {
+        children?: ResourceData[];
+        expanded?: boolean;
         id?: ResourceId;
         name?: string;
         start?: DayPilot.Date | string;
@@ -487,6 +625,17 @@ export module DayPilot {
         readonly index: number;
         readonly level: number;
         readonly name: string;
+        readonly hidden: boolean;
+
+        parent(): DayPilot.Row | null;
+
+        children(): DayPilot.Row[];
+
+        expand(): void;
+
+        collapse(): void;
+
+        toggle(): void;
 
         addClass(className: string): void;
 
@@ -506,16 +655,17 @@ export module DayPilot {
         toolTip: string;
     }
 
-
     export class CalendarPropsAndEvents {
         backendUrl?: string;
         businessBeginsHour?: number;
         businessEndsHour?: number;
         cellHeight?: number;
+        cellDuration?: number;
         columnMarginLeft?: number;
         columnMarginRight?: number;
         columnsLoadMethod?: "POST" | "GET";
         contextMenu?: DayPilot.Menu;
+        cssClass?: string;
         days?: number;
         doubleClickTimeout?: number;
         durationBarVisible?: boolean;
@@ -525,6 +675,7 @@ export module DayPilot {
         eventMoveHandling?: "Update" | "CallBack" | "Disabled";
         eventResizeHandling?: "Update" | "CallBack" | "Disabled";
         eventRightClickHandling?: "ContextMenu" | "Enabled" | "Disabled";
+        eventsLoadMethod?: "GET" | "POST";
         headerClickHandling?: "Enabled" | "Disabled";
         headerDateFormat?: string;
         headerHeight?: number;
@@ -542,6 +693,7 @@ export module DayPilot {
         showToolTip?: boolean;
         snapToGrid?: boolean;
         startDate?: DayPilot.Date | string;
+        tapAndHoldTimeout?: number;
         theme?: string;
         timeFormat?: "Auto" | "Clock12Hours" | "Clock24Hours";
         timeRangeSelectedHandling?: "Enabled" | "Disabled" | "CallBack";
@@ -549,11 +701,18 @@ export module DayPilot {
         viewType?: "Day" | "Days" | "Week" | "WorkWeek" | "Resources";
         visible?: boolean;
         weekStarts?: "Auto" | number;
+        /** CSS width or a pixel value. */
+        width?: string | number;
         xssProtection?: "Enabled" | "Disabled";
+        zoomLevels?: ZoomLevel[];
 
         onAfterEventRender?: EventHandler<CalendarAfterEventRenderArgs>;
 
+        onBeforeCellDomAdd?: EventHandler<CalendarBeforeCellDomAddArgs>;
+        onBeforeCellDomRemove?: EventHandler<CalendarBeforeCellDomRemoveArgs>;
         onBeforeCellRender?: EventHandler<CalendarBeforeCellRenderArgs>;
+        onBeforeEventDomAdd?: EventHandler<CalendarBeforeEventDomAddArgs>;
+        onBeforeEventDomRemove?: EventHandler<CalendarBeforeEventDomRemoveArgs>;
         onBeforeEventRender?: EventHandler<CalendarBeforeEventRenderArgs>;
         onBeforeHeaderRender?: EventHandler<CalendarBeforeHeaderRenderArgs>;
 
@@ -577,6 +736,7 @@ export module DayPilot {
     export class CalendarConfig extends CalendarPropsAndEvents {
         columns?: CalendarColumnData[];
         events?: EventData[];
+        zoom?: number | string;
     }
 
     export class Calendar extends CalendarPropsAndEvents {
@@ -591,8 +751,10 @@ export module DayPilot {
         events: {
             list: EventData[];
             add(e: DayPilot.Event | EventData): void;
-            find(id: string): DayPilot.Event;
+            find(id: EventId): DayPilot.Event;
             find(filter: (e: DayPilot.Event) => boolean): DayPilot.Event;
+            findAll(filter: (e: DayPilot.Event) => boolean): DayPilot.Event[];
+            findAll(example: any): DayPilot.Event[];
             forRange(start?: DayPilot.Date | string, end?: DayPilot.Date | string): DayPilot.Event[];
             load(url: string,
                  success: (args: { data: any; preventDefault(): void; }) => void,
@@ -619,6 +781,8 @@ export module DayPilot {
 
         init(): void;
 
+        scrollToHour(hour: number): void;
+
         setScrollY(scrollY: number): void;
 
         show(): void;
@@ -628,6 +792,12 @@ export module DayPilot {
         visibleStart(): DayPilot.Date;
 
         visibleEnd(): DayPilot.Date;
+
+        zoom: {
+            setActive(index: number): void;
+            setActive(id: string): void;
+            active: number;
+        };
 
     }
 
@@ -643,6 +813,32 @@ export module DayPilot {
     export interface CalendarAfterEventRenderArgs {
         readonly e: DayPilot.Event;
         readonly div: HTMLElement;
+    }
+
+    export interface CalendarBeforeCellDomAddArgs {
+        readonly control: Calendar;
+        readonly cell: {
+            readonly start: DayPilot.Date;
+            readonly end: DayPilot.Date;
+            readonly resource: ResourceId;
+            readonly x: number;
+            readonly y: number;
+        };
+
+        element: any;
+    }
+
+    export interface CalendarBeforeCellDomRemoveArgs {
+        readonly control: Calendar;
+        readonly cell: {
+            readonly start: DayPilot.Date;
+            readonly end: DayPilot.Date;
+            readonly resource: ResourceId;
+            readonly x: number;
+            readonly y: number;
+        };
+
+        element: any;
     }
 
     export interface CalendarBeforeCellRenderArgs {
@@ -663,6 +859,18 @@ export module DayPilot {
                 text: string;
             };
         };
+    }
+
+    export interface CalendarBeforeEventDomAddArgs {
+        readonly control: DayPilot.Calendar;
+        readonly e: DayPilot.Event;
+        element: any;
+    }
+
+    export interface CalendarBeforeEventDomRemoveArgs {
+        readonly control: DayPilot.Calendar;
+        readonly e: DayPilot.Event;
+        readonly element: any;
     }
 
     export interface CalendarBeforeEventRenderArgs {
@@ -823,6 +1031,7 @@ export module DayPilot {
         eventDeleteHandling?: "Update" | "Disabled";
         eventMoveHandling?: "Update" | "CallBack" | "Notify" | "Disabled";
         eventResizeHandling?: "Update" | "CallBack" | "Notify" | "Disabled";
+        eventsLoadMethod?: "GET" | "POST";
         headerClickHandling?: "Enabled" | "Disabled" | "CallBack";
         headerHeight?: number;
         hideUntilInit?: boolean;
@@ -834,13 +1043,19 @@ export module DayPilot {
         timeRangeSelectedHandling?: "Enabled" | "Disabled" | "CallBack";
         visible?: boolean;
         weekStarts?: "Auto" | number;
-        width?: string;
+        /** CSS width or a pixel value. */
+        width?: string | number;
         xssProtection?: "Enabled" | "Disabled";
 
         onAfterEventRender?: EventHandler<MonthAfterEventRenderArgs>;
 
+        onBeforeEventDomAdd?: EventHandler<MonthBeforeEventDomAddArgs>;
+        onBeforeEventDomRemove?: EventHandler<MonthBeforeEventDomRemoveArgs>;
         onBeforeEventRender?: EventHandler<MonthBeforeEventRenderArgs>;
+        onBeforeCellDomAdd?: EventHandler<MonthBeforeCellDomAddArgs>;
+        onBeforeCellDomRemove?: EventHandler<MonthBeforeCellDomRemoveArgs>;
         onBeforeCellRender?: EventHandler<MonthBeforeCellRenderArgs>;
+        onBeforeHeaderRender?: EventHandler<MonthBeforeHeaderRenderArgs>;
 
         onCellHeaderClick?: EventHandler<MonthCellHeaderClickArgs>;
         onCellHeaderClicked?: EventHandler<MonthCellHeaderClickedArgs>;
@@ -867,7 +1082,7 @@ export module DayPilot {
         events: {
             list: EventData[];
             add(e: DayPilot.Event | EventData): void;
-            find(id: string): DayPilot.Event;
+            find(id: EventId): DayPilot.Event;
             find(filter: (e: DayPilot.Event) => boolean): DayPilot.Event;
             forRange(start?: DayPilot.Date | string, end?: DayPilot.Date | string): DayPilot.Event[];
             load(url: string,
@@ -906,9 +1121,40 @@ export module DayPilot {
         readonly div: HTMLElement;
     }
 
+    export interface MonthBeforeEventDomAddArgs {
+        readonly control: DayPilot.Month;
+        readonly e: DayPilot.Event;
+        element: any;
+    }
+
+    export interface MonthBeforeEventDomRemoveArgs {
+        readonly control: DayPilot.Month;
+        readonly e: DayPilot.Event;
+        readonly element: any;
+    }
+
     export interface MonthBeforeEventRenderArgs {
         readonly control: DayPilot.Month;
         readonly data: EventData;
+    }
+
+    export interface MonthBeforeCellDomAddArgs {
+        readonly control: Month;
+        readonly cell: {
+            readonly start: DayPilot.Date;
+            readonly end: DayPilot.Date;
+        };
+
+        element: any;
+    }
+
+    export interface MonthBeforeCellDomRemoveArgs {
+        readonly control: Month;
+        readonly cell: {
+            readonly start: DayPilot.Date;
+            readonly end: DayPilot.Date;
+        };
+        readonly element: any;
     }
 
     export interface MonthBeforeCellRenderArgs {
@@ -918,11 +1164,21 @@ export module DayPilot {
             readonly end: DayPilot.Date;
             readonly properties: {
                 business: boolean;
+                cssClass: string;
                 headerHtml: string;
                 html: string;
                 backColor: string;
             }
         }
+    }
+
+    export interface MonthBeforeHeaderRenderArgs {
+        readonly header: {
+            readonly dayOfWeek: number;
+            html: string;
+            backColor: string;
+            cssClass: string;
+        };
     }
 
     export interface MonthCellHeaderClickArgs {
@@ -1030,14 +1286,18 @@ export module DayPilot {
     }
 
     export class NavigatorPropsAndEvents {
+        autoFocusOnClick?: boolean;
         cellHeight?: number;
         cellWidth?: number;
         command?: string;
         dayHeaderHeight?: number;
+        eventEndSpec?: "DateTime" | "Date";
         freeHandSelectionEnabled?: boolean;
         locale?: string;
+        month?: number;
         orientation?: "Vertical" | "Horizontal";
         rowsPerMonth?: "Auto" | "Six";
+        rtl?: boolean;
         selectionDay?: DayPilot.Date;
         selectionEnd?: DayPilot.Date;
         selectionStart?: DayPilot.Date;
@@ -1055,9 +1315,12 @@ export module DayPilot {
         todayText?: string;
         weekStarts?: "Auto" | number;
         weekNumberAlgorithm?: "Auto" | "US" | "ISO8601";
+        year?: number;
         timeRangeSelectedHandling?: "Bind" | "None";
         visibleRangeChangedHandling?: "Enabled" | "Disabled" | "CallBack";
 
+        onBeforeCellDomAdd?: EventHandler<NavigatorBeforeCellDomAddArgs>;
+        onBeforeCellDomRemove?: EventHandler<NavigatorBeforeCellDomRemoveArgs>;
         onBeforeCellRender?: EventHandler<NavigatorBeforeCellRenderArgs>;
         onTimeRangeSelect?: EventHandler<NavigatorTimeRangeSelectArgs>;
         onTimeRangeSelected?: EventHandler<NavigatorTimeRangeSelectedArgs>;
@@ -1067,10 +1330,10 @@ export module DayPilot {
     }
 
     export class NavigatorConfig extends NavigatorPropsAndEvents {
-        events?: EventData[];
+        events?: EventDataShort[];
     }
 
-    interface NavigatorSelectOptions {
+    export interface NavigatorSelectOptions {
         dontFocus?: boolean;
         dontNotify?: boolean;
     }
@@ -1103,7 +1366,27 @@ export module DayPilot {
         visibleStart(): DayPilot.Date;
     }
 
-    interface NavigatorBeforeCellRenderArgs {
+    export interface NavigatorBeforeCellDomAddArgs {
+        readonly control: DayPilot.Navigator;
+        readonly cell: {
+            readonly day: DayPilot.Date;
+            readonly isCurrentMonth: boolean;
+            readonly isToday: boolean;
+            readonly isWeekend: boolean;
+            readonly events: {
+                all(): DayPilot.Event[];
+            };
+        };
+        element: any;
+    }
+
+    export interface NavigatorBeforeCellDomRemoveArgs {
+        readonly control: DayPilot.Navigator;
+        readonly cell: NavigatorBeforeCellDomAddArgs["cell"];
+        readonly element: any;
+    }
+
+    export interface NavigatorBeforeCellRenderArgs {
         readonly cell: {
             readonly day: DayPilot.Date;
             readonly isCurrentMonth: boolean;
@@ -1111,10 +1394,13 @@ export module DayPilot {
             readonly isWeekend: boolean;
             html: string;
             cssClass: string;
+            readonly events: {
+                all(): DayPilot.Event[];
+            }
         };
     }
 
-    interface NavigatorTimeRangeSelectArgs {
+    export interface NavigatorTimeRangeSelectArgs {
         readonly start: DayPilot.Date;
         readonly end: DayPilot.Date;
         readonly day: DayPilot.Date;
@@ -1123,7 +1409,7 @@ export module DayPilot {
         preventDefault(): void;
     }
 
-    interface NavigatorTimeRangeSelectedArgs {
+    export interface NavigatorTimeRangeSelectedArgs {
         readonly start: DayPilot.Date;
         readonly end: DayPilot.Date;
         readonly day: DayPilot.Date;
@@ -1135,13 +1421,13 @@ export module DayPilot {
         preventDefault(): void;
     }
 
-    interface NavigatorVisibleRangeChangeArgs {
+    export interface NavigatorVisibleRangeChangeArgs {
         readonly start: DayPilot.Date;
         readonly end: DayPilot.Date;
         preventDefault(): void;
     }
 
-    interface NavigatorVisibleRangeChangedArgs {
+    export interface NavigatorVisibleRangeChangedArgs {
         readonly start: DayPilot.Date;
         readonly end: DayPilot.Date;
     }
@@ -1220,6 +1506,7 @@ export module DayPilot {
         menuTitle?: string;
         onShow?: EventHandler<MenuShowArgs>;
         onHide?: EventHandler<MenuHideArgs>;
+        rtl?: boolean;
         showMenuTitle?: boolean;
         zIndex?: number;
         theme?: string;
@@ -1283,6 +1570,29 @@ export module DayPilot {
         preventDefault(): void;
     }
 
+    export interface Cell {
+        readonly start: DayPilot.Date;
+        readonly end: DayPilot.Date;
+        readonly resource: ResourceId;
+        readonly row: DayPilot.Row;
+        properties: CellProperties;
+        readonly x: number;
+        readonly y: number;
+    }
+
+    export interface CellProperties {
+        areas: AreaData[];
+        backColor: string;
+        backImage: string;
+        backRepeat: string;
+        business: boolean;
+        cssClass: string;
+        fontColor: string;
+        html: string;
+        text: string;
+        verticalAlignment: string;
+        horizontalAlignment: string;
+    }
 
     export class SwitcherPropsAndEvents {
         selectedClass?: string;
@@ -1393,8 +1703,6 @@ export module DayPilot {
 
         getDayOfWeek(): number;
 
-        getYear(): number;
-
         getHours(): number;
 
         getMilliseconds(): number;
@@ -1431,10 +1739,10 @@ export module DayPilot {
         static parse(input: string, pattern: string, locale?: string | DayPilot.Locale): DayPilot.Date;
         static today(): DayPilot.Date;
         static now(): DayPilot.Date;
-        static Cache: DayPilotDateCache;
+        static Cache: DateCache;
     }
 
-    export class DayPilotDateCache {
+    export class DateCache {
         static clear(): void;
     }
 
@@ -1450,7 +1758,7 @@ export module DayPilot {
         static contrasting(color: string, light?: string, dark?: string): string;
     }
 
-    class Http {
+    export class Http {
         static get<T = any>(url: string, params?: Http.RequestParams): Promise<Http.Result<T>>;
         static post<T = any, B = any>(url: string, data: B, params?: Http.RequestParams): Promise<Http.Result<T>>;
         static put<T = any, B = any>(url: string, data: B, params?: Http.RequestParams): Promise<Http.Result<T>>;
@@ -1458,12 +1766,12 @@ export module DayPilot {
         static delete<T = any>(url: string, params?: Http.RequestParams): Promise<Http.Result<T>>;
     }
 
-    namespace Http {
-        interface RequestParams {
+    export namespace Http {
+        export interface RequestParams {
             contentType?: string;
             headers?: Record<string, string>;
         }
-        interface Result<T = any> {
+        export interface Result<T = any> {
             request: XMLHttpRequest;
             data?: T;
         }
@@ -1524,6 +1832,9 @@ export module DayPilot {
         end(): DayPilot.Date;
         end(newEnd: DayPilot.Date): void;
 
+        partStart(): DayPilot.Date;
+        partEnd(): DayPilot.Date;
+
         id(): EventId;
 
         text(): string;
@@ -1532,13 +1843,15 @@ export module DayPilot {
         resource(): ResourceId;
         resource(newResource: ResourceId): void;
 
+        tag(name: string): any;
+
         duration(): DayPilot.Duration;
     }
 
     export class Selection {
         start: DayPilot.Date;
         end: DayPilot.Date;
-        resource: string;
+        resource?: ResourceId;
     }
 
     export interface EventDataShort {
@@ -1577,6 +1890,7 @@ export module DayPilot {
         borderRadius?: number | string;
         bottom?: number | string;
         cssClass?: string;
+        cursor?: string;
         fontColor?: string;
         height?: number | string;
         horizontalAlignment?: HorizontalAlignment;
@@ -1619,16 +1933,20 @@ export module DayPilot {
     // modal
 
     export class ModalPropsAndEvents {
+        ariaLabel?: string;
         autoFocus?: boolean;
         autoStretch?: boolean;
         autoStretchFirstLoadOnly?: boolean;
+        cancelText?: string;
         container?: HTMLElement;
         disposeOnClose?: boolean;
         dragDrop?: boolean;
         focus?: string | { id: string, value: string | number };
         height?: number;
         left?: number;
+        locale?: string;
         loadingHtml?: string;
+        okText?: string;
         maxHeight?: number;
         scrollWithPage?: boolean;
         theme?: string;
@@ -1755,3 +2073,6 @@ export module DayPilot {
     }
 
 }
+
+// Angular appends the runtime to these declarations; keep its export separate.
+export {DayPilot};
