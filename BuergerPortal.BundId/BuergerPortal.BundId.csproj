@@ -9,7 +9,7 @@
   <!-- Bausteine für die Anmeldung über die BundID (SAML 2.0) – genutzt von Auth-Server und Postkorb-Simulation. -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="ITfoxtec.Identity.Saml2.MvcCore" Version="4.22.3" />
+    <PackageReference Include="ITfoxtec.Identity.Saml2.MvcCore" Version="4.23.1" />
     <!-- Käme sonst nur transitiv (ITfoxtec -> IdentityModel) in 10.0.2 mit bekannter Schwachstelle (GHSA-jhxf-6qff-p2jg). -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
