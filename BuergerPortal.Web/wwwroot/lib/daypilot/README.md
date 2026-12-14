@@ -1,11 +1,27 @@
 # DayPilot Lite for JavaScript
 
+[DayPilot Lite for JavaScript](https://javascript.daypilot.org/open-source/) provides free, open-source scheduling UI components for resource planning, project management, timeline visualization, booking, and time tracking.
 
-[DayPilot Lite for JavaScript](https://javascript.daypilot.org/open-source/) is a library of JavaScript/HTML5 event calendar/scheduler components that can display day/week/month calendar views.
+Build interactive resource schedules using the Scheduler's horizontal timeline, or display events in day, week, and month calendars. Includes drag-and-drop support and TypeScript definitions. Licensed under Apache 2.0.
+
+[Try the online demo](https://javascript.daypilot.org/demo/lite/) | [Build a project](https://builder.daypilot.org/) | [Get started](#installation)
 
 ## What's New
 
 [Release History](https://javascript.daypilot.org/daypilot-lite-history/)
+
+## AI assistants
+
+Use official DayPilot search and retrieval through the Streamable HTTP MCP
+endpoint <https://mcp.daypilot.org/mcp>. See [setup and HTTP alternatives](https://mcp.daypilot.org/)
+and [machine-readable discovery](https://mcp.daypilot.org/llms.txt).
+
+Before applying current documentation, inspect the installed package's edition,
+version, and TypeScript definitions using its package metadata and the project's
+lockfile. Current documentation does not establish support in older installed
+versions. Preserve the application's existing framework setup and edition;
+propose any edition change explicitly. Use [Builder](https://builder.daypilot.org/)
+only when deliberately creating a new project.
 
 ## UI Builder
 
@@ -13,35 +29,88 @@ Customize the scheduling components using an online [UI Builder](https://builder
 
 ## Online Demo
 
-[![JavaScript Scheduler Demo](https://static.daypilot.org/npm/202505/javascript-scheduler-with-horizontal-timeline-open-source.png)](https://javascript.daypilot.org/demo/lite/scheduler/)
+[![JavaScript Scheduler Demo](https://static.daypilot.org/npm/202512/javascript-scheduler-timeline-open-source.png)](https://javascript.daypilot.org/demo/lite/scheduler/)
 
-[![JavaScript Event Calendar Demo](https://static.daypilot.org/npm/202207/javascript-html5-event-calendar-scheduler-drag-drop.png)](https://javascript.daypilot.org/demo/lite/calendar/)
+[![JavaScript Event Calendar Demo](https://static.daypilot.org/npm/202512/javascript-html5-calendar-drag-drop-open-source.png)](https://javascript.daypilot.org/demo/lite/calendar/)
 
 [Online Demo](https://javascript.daypilot.org/demo/lite/)
 
 ## Features
 
+* Resource Scheduler with a horizontal timeline
 * Calendar/scheduler views: day, week, work week, month
-* Horizontal timeline view
+* Configurable Scheduler time scales, multiple time-header rows, and zoom levels
+* Progressive rendering of Scheduler events and resource rows for efficient scrolling
+* Business hours and weekend highlighting
 * Display a custom number of days (e.g. 4 days)
 * Resource calendar for scheduling multiple resources side by side (rooms, employees, tools, etc.)
 * Integrated helper for day/week/month switching (with date picker synchronization)
-* Event creation using drag and drop
-* Drag and drop event moving and resizing
+* Drag-and-drop event creation, moving, and resizing
 * Integrated delete icon
 * Event duration bar with customizable color
-* Context menu
-* Built-in modal dialog for editing event details
+* Context menus
+* Built-in modal dialogs for editing event details
 * Custom icons inside events with extended functionality (context menu, custom event handler)
 * Date picker with free/busy days highlighting, free-hand range selection, day cell customization
-* CSS themes (use theme builder to create your own theme)
+* Built-in default theme (no separate CSS import required) and customizable CSS themes
 * Event customization (text, HTML, colors...)
 * Built-in XSS protection
 * Localization support
 * TypeScript definitions
 * [Angular](https://www.npmjs.com/package/@daypilot/daypilot-lite-angular), [React](https://www.npmjs.com/package/@daypilot/daypilot-lite-react), and [Vue](https://www.npmjs.com/package/@daypilot/daypilot-lite-vue) packages available
 
+## Installation
+
+Install the package in your JavaScript or TypeScript project:
+
+```bash
+npm install @daypilot/daypilot-lite-javascript
+```
+
+## Example
+
+Use a module bundler such as Vite to resolve npm imports, and serve the page through its development server.
+
+`index.html`:
+
+```html
+<div id="scheduler"></div>
+<script type="module" src="/app.js"></script>
+```
+
+`app.js`:
+
+```javascript
+import {DayPilot} from "@daypilot/daypilot-lite-javascript";
+
+const scheduler = new DayPilot.Scheduler("scheduler", {
+  startDate: "2026-10-05",
+  days: 7,
+  scale: "Day",
+  timeHeaders: [{groupBy: "Day", format: "d"}],
+  resources: [
+    {name: "Alice", id: "A"},
+    {name: "Bob", id: "B"},
+    {name: "Carol", id: "C"}
+  ],
+  events: [
+    {id: "1", text: "Task 1", start: "2026-10-05", end: "2026-10-07", resource: "A"},
+    {id: "2", text: "Task 2", start: "2026-10-06", end: "2026-10-09", resource: "B"}
+  ]
+});
+scheduler.init();
+```
+
 ## Tutorials
+
+### JavaScript Scheduler with Horizontal Timeline
+
+[![JavaScript Scheduler with Horizontal Timeline](https://static.daypilot.org/npm/202512/javascript-scheduler-with-horizontal-timeline-open-source.png)](https://code.daypilot.org/73425/javascript-scheduler-with-horizontal-timeline-open-source)
+
+[JavaScript Scheduler with Horizontal Timeline (Open-Source)](https://code.daypilot.org/73425/javascript-scheduler-with-horizontal-timeline-open-source)  
+Use the open-source JavaScript Scheduler to build a horizontal timeline for multiple resources: adjust the appearance, add custom controls, configure the timeline, show a context menu, and switch the visible month.
+
+***
 
 ### JavaScript Event Calendar Tutorial
 
@@ -83,7 +152,7 @@ Simple ASP.NET Core web application that displays event data in a weekly calenda
 
 [![ASP.NET Core Monthly Calendar](https://static.daypilot.org/npm/202306/asp.net-core-monthly-calendar-component-open-source.png)](https://code.daypilot.org/95109/html5-monthly-calendar-and-asp-net-core)
 
-[ASP.NET Core Monthly Calendar (Open-Source)](https://code.daypilot.org/31735/javascript-weekly-calendar-asp-net-core)   
+[ASP.NET Core Monthly Calendar (Open-Source)](https://code.daypilot.org/95109/html5-monthly-calendar-and-asp-net-core)   
 ASP.NET Core web application that displays scheduled events in a monthly calendar. Visual Studio project for download.
 
 ***
@@ -131,53 +200,9 @@ Spring Boot web application that displays a monthly calendar with drag and drop 
 [Spring Boot Resource-Scheduling Calendar (Open-Source)](https://code.daypilot.org/89304/spring-boot-resource-scheduling-calendar-open-source)   
 Spring Boot application that uses a visual resource-scheduling calendar to display plans for multiple resources side by side.
 
-## Example
-
-HTML:
-
-```html
-<div id="calendar"></div>
-<script src="app.js"></script>
-```
-
-JavaScript:
-
-```javascript
-import {DayPilot} from "@daypilot/daypilot-lite-javascript";
-
-// initialize the calendar component
-const calendar = new DayPilot.Calendar("calendar", {
-    viewType: "Week",
-    startDate: "2025-09-18",
-    headerDateFormat: "d/M/yyyy",
-    onEventMoved: args => {
-        console.log("Event was moved:", args.e);
-    }
-});
-calendar.init();
-
-// load calendar events
-const events = [
-    {
-        start: "2025-03-18T11:00:00",
-        end: "2025-03-18T14:00:00",
-        id: 1,
-        text: "Event 1",
-        barColor: "#f37021"
-    },
-    {
-        start: "2025-03-19T11:00:00",
-        end: "2025-03-19T14:00:00",
-        id: 2,
-        text: "Event 2",
-        barColor: "#cc004c"
-    }
-];
-calendar.update({events});
-```
-
 ## Documentation
 
+* [Scheduler with horizontal timeline](https://doc.daypilot.org/scheduler/)
 * [Weekly calendar](https://doc.daypilot.org/calendar/week-view/)
 * [Monthly calendar](https://doc.daypilot.org/month/)
 * [Resource calendar](https://doc.daypilot.org/calendar/resources-view/)
